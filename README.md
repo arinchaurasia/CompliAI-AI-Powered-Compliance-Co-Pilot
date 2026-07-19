@@ -1,5 +1,4 @@
-# CompliAI-AI-powered compliance for every product listing.
-
+# CompliAI
 [![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)](https://reactjs.org/)
 [![Node.js](https://img.shields.io/badge/Node.js-43853D?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
@@ -14,6 +13,7 @@ Upload a product CSV. Get back publish-ready content, violations caught and corr
 ---
 
 ## Table of Contents
+- [The Problem We Solve](#the-problem-we-solve)
 - [How It Works](#how-it-works)
 - [Architecture](#architecture)
 - [Project Structure](#project-structure)
@@ -23,6 +23,12 @@ Upload a product CSV. Get back publish-ready content, violations caught and corr
   - [Local Development](#local-development)
 - [Environment Variables](#environment-variables)
 - [Deployment](#deployment)
+
+---
+
+## The Problem We Solve
+
+ASCI received over 8,000 ad complaints in 2023–24. Most violations were not intentional — brands simply did not know the rules. A product listing that says *"removes acne in 7 days"* or *"India's best, guaranteed results"* can trigger a complaint notice, a platform ban, and a public fine. CompliAI catches every violation before it ever goes live, rewrites it to be compliant, and hands the brand a certificate proving they did their due diligence.
 
 ---
 
@@ -133,12 +139,6 @@ Get a free Gemini API key at [aistudio.google.com](https://aistudio.google.com).
 2. Render will auto-detect the `render.yaml` in the root directory
 3. Add `GEMINI_API_KEY` and `MONGODB_URI` in the Render environment settings
 4. Deploy
-
----
-
-## The Problem We Solve
-
-ASCI received over 8,000 ad complaints in 2023–24. Most violations were not intentional — brands simply did not know the rules. A product listing that says *"removes acne in 7 days"* or *"India's best, guaranteed results"* can trigger a complaint notice, a platform ban, and a public fine. CompliAI catches every violation before it ever goes live, rewrites it to be compliant, and hands the brand a certificate proving they did their due diligence.
 
 ---
 
