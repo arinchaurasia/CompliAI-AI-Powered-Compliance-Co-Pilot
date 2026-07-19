@@ -28,14 +28,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
           <div className="flex items-center gap-2 bg-green-50 text-green-800 px-4 py-2 rounded-full border border-green-200/60 font-semibold text-sm">
             <CheckCircle2 className="w-4 h-4 text-green-600" />
-            Compliant with ASCI Guidelines 2024
+            Compliant with ASCI Guidelines 2026
           </div>
-          <div className="text-sm font-semibold text-[#1C1917]/40">
-            Powered by{" "}
-            <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Gemini AI
-            </span>
-          </div>
+
         </div>
       </footer>
     </div>
