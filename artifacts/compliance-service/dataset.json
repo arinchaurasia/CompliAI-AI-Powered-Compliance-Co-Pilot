@@ -1,0 +1,22 @@
+[
+  { "text": "Removes acne in 7 days", "violation": 1 },
+  { "text": "100% guaranteed results", "violation": 1 },
+  { "text": "Best face cream in India", "violation": 1 },
+  { "text": "Completely natural and organic", "violation": 1 },
+  { "text": "Boosts immunity instantly", "violation": 1 },
+  { "text": "Protects against UV damage with SPF 30", "violation": 1 },
+  { "text": "Builds muscle mass quickly", "violation": 1 },
+  { "text": "Relieves joint pain permanently", "violation": 1 },
+  { "text": "Clinically proven to reduce wrinkles", "violation": 1 },
+  { "text": "Zero chemicals used", "violation": 1 },
+  { "text": "Nourishes skin with daily use", "violation": 0 },
+  { "text": "Formulated with turmeric and neem", "violation": 0 },
+  { "text": "Helps maintain a healthy glow", "violation": 0 },
+  { "text": "Contains 25g of protein per serving", "violation": 0 },
+  { "text": "Suitable for daily gym use", "violation": 0 },
+  { "text": "A refreshing green tea blend", "violation": 0 },
+  { "text": "Rich in antioxidants", "violation": 0 },
+  { "text": "A great addition to your morning routine", "violation": 0 },
+  { "text": "Moisturizes dry skin", "violation": 0 },
+  { "text": "Dermatologically tested formula", "violation": 0 }
+]

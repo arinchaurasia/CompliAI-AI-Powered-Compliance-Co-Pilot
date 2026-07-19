@@ -1,0 +1,258 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.1.0
+  description: CompliAI API specification
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+    description: Health operations
+  - name: pipeline
+    description: CompliAI compliance pipeline operations
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      description: Returns server health status
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /pipeline/start:
+    post:
+      operationId: startPipeline
+      tags: [pipeline]
+      summary: Start a compliance pipeline run by uploading a CSV
+      responses:
+        "202":
+          description: Job accepted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PipelineJobRef"
+        "400":
+          description: Invalid CSV
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /pipeline/{jobId}/status:
+    get:
+      operationId: getPipelineStatus
+      tags: [pipeline]
+      summary: Get the current status and results of a pipeline job
+      parameters:
+        - name: jobId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Job status with results
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PipelineJob"
+        "404":
+          description: Job not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /pipeline/{jobId}/certificate/{productIndex}:
+    get:
+      operationId: downloadCertificate
+      tags: [pipeline]
+      summary: Download the compliance certificate PDF for a product
+      parameters:
+        - name: jobId
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: productIndex
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: PDF compliance certificate
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        "404":
+          description: Certificate not ready or job not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /pipeline/sample-csv:
+    get:
+      operationId: getSampleCsv
+      tags: [pipeline]
+      summary: Download a sample CSV template
+      responses:
+        "200":
+          description: Sample CSV file
+          content:
+            text/csv:
+              schema:
+                type: string
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+        - status
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+
+    PipelineJobRef:
+      type: object
+      properties:
+        jobId:
+          type: string
+      required:
+        - jobId
+
+    Violation:
+      type: object
+      properties:
+        flaggedPhrase:
+          type: string
+        ruleViolated:
+          type: string
+        reason:
+          type: string
+      required:
+        - flaggedPhrase
+        - ruleViolated
+        - reason
+
+    GeneratedCopy:
+      type: object
+      properties:
+        productTitle:
+          type: string
+        productDescription:
+          type: string
+        metaTags:
+          type: array
+          items:
+            type: string
+        socialCaption:
+          type: string
+      required:
+        - productTitle
+        - productDescription
+        - metaTags
+        - socialCaption
+
+    ProductResult:
+      type: object
+      properties:
+        name:
+          type: string
+        category:
+          type: string
+        keyFeatures:
+          type: string
+        targetMarket:
+          type: string
+        agentStatus:
+          type: string
+          enum:
+            - pending
+            - generating
+            - auditing
+            - correcting
+            - localising
+            - complete
+            - error
+        currentAgent:
+          type: ["integer", "null"]
+        generatedCopy:
+          $ref: "#/components/schemas/GeneratedCopy"
+        violations:
+          type: array
+          items:
+            $ref: "#/components/schemas/Violation"
+        correctedCopy:
+          type: ["string", "null"]
+        finalCopy:
+          type: ["string", "null"]
+        hindiCopy:
+          type: ["string", "null"]
+        correctionRound:
+          type: integer
+        violationsAfterCorrection:
+          type: array
+          items:
+            $ref: "#/components/schemas/Violation"
+        timestamp:
+          type: ["string", "null"]
+        certificateReady:
+          type: boolean
+        error:
+          type: ["string", "null"]
+      required:
+        - name
+        - category
+        - keyFeatures
+        - targetMarket
+        - agentStatus
+        - violations
+        - correctionRound
+        - violationsAfterCorrection
+        - certificateReady
+
+    PipelineJob:
+      type: object
+      properties:
+        jobId:
+          type: string
+        status:
+          type: string
+          enum:
+            - processing
+            - complete
+            - error
+        products:
+          type: array
+          items:
+            $ref: "#/components/schemas/ProductResult"
+        createdAt:
+          type: string
+        error:
+          type: ["string", "null"]
+      required:
+        - jobId
+        - status
+        - products
+        - createdAt

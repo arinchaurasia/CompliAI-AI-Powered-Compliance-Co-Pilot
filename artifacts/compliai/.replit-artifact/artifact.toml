@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "CompliAI"
+version = "1.0.0"
+id = "artifacts/compliai"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21266
+
+[services.development]
+run = "pnpm --filter @workspace/compliai run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/compliai", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/compliai/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21266"
+BASE_PATH = "/"

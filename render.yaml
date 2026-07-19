@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: compliai-api-server
+    env: node
+    # Since it's a pnpm monorepo, Render will detect pnpm and run these commands at the root
+    buildCommand: pnpm install && pnpm --filter @workspace/api-server build
+    startCommand: pnpm --filter @workspace/api-server start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: MONGODB_URI
+        sync: false # Requires you to input this value in the Render dashboard manually

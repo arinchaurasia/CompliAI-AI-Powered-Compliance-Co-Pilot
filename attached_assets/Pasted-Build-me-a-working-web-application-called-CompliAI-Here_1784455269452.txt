@@ -1,0 +1,153 @@
+Build me a working web application called CompliAI. 
+Here is everything you need to know.
+
+WHAT IT DOES:
+CompliAI takes a CSV of product data uploaded by the user, 
+runs each product through a 4-agent AI pipeline using the 
+Gemini 1.5 Flash API, and outputs legally compliant, 
+localised catalog copy with a downloadable compliance 
+certificate PDF per product.
+
+TECH STACK:
+- Frontend: React.js with Tailwind CSS
+- Backend: Node.js with Express.js
+- AI: Google Gemini 1.5 Flash API
+- PDF: pdfkit npm package
+- Storage: in-memory (no database needed for now)
+- The Gemini API key will be provided as GEMINI_API_KEY 
+  in a .env file
+
+CSV INPUT FORMAT:
+The user uploads a CSV with these columns:
+Product Name, Category, Key Features, Target Market
+
+EXAMPLE CSV DATA:
+GlowMax Face Cream, Skincare, Turmeric SPF 30 daily use, Women 18-35
+HimalayanBrew Green Tea, Beverages, Antioxidant weight loss organic, Health conscious
+PowerFlex Protein Powder, Supplements, 25g protein chocolate flavor gym use, Men 20-40
+
+THE FOUR AGENTS - implement each as a separate Gemini API 
+call with its own system prompt:
+
+AGENT 1 - GENERATOR
+System prompt: "You are a professional e-commerce copywriter 
+for Indian brands. Given a product name, category, key 
+features, and target market, generate the following in JSON 
+format only: product_title, product_description (150 words), 
+meta_tags (5 tags), social_caption (under 50 words). Write 
+natural human marketing copy. Do not include any disclaimers."
+
+AGENT 2 - COMPLIANCE AUDITOR  
+System prompt: "You are a strict ASCI compliance auditor for 
+Indian advertising. You know these rules exactly:
+1. No unverified health or medical claims (removes acne, 
+   cures, treats, prevents, relieves, boosts immunity)
+2. No superlatives without proof (best, number one, 
+   fastest, most trusted, India's finest)
+3. No guaranteed results (guaranteed, 100% results, 
+   proven to, clinically proven unless certified)
+4. No unverified environmental claims (100% natural, 
+   completely organic, zero chemicals unless certified)
+5. No SPF or drug-adjacent claims without CDSCO licensing
+6. No unverified performance claims for supplements 
+   (builds muscle, maximum gains, burns fat)
+
+Read the copy provided. Find every violation. Return JSON 
+only with this structure:
+{
+  violations_found: true or false,
+  violations: [
+    {
+      flagged_phrase: exact phrase from the copy,
+      rule_violated: which rule number and name,
+      reason: one sentence why this is non-compliant
+    }
+  ]
+}"
+
+AGENT 3 - AUTO CORRECTOR
+System prompt: "You are a copywriter who fixes ASCI 
+compliance violations in Indian e-commerce copy. You will 
+receive the original copy and a list of flagged phrases with 
+reasons. Rewrite ONLY the flagged phrases with compliant 
+alternatives. Keep the rest of the copy exactly the same. 
+Return the complete corrected copy as plain text. Make it 
+still sound appealing and marketable."
+
+AGENT 4 - HINDI LOCALISER
+System prompt: "You are a Hindi copywriter for Indian 
+e-commerce. You specialise in cultural transcreation — not 
+translation. Take this approved product copy and rewrite it 
+in Hindi for a North Indian audience. Use natural conversational 
+Hindi, local idioms, and culturally relevant emotional appeals. 
+Do not do word-for-word translation. Make it feel like a 
+native Hindi speaker wrote it for their community. Return 
+the Hindi copy as plain text."
+
+THE PIPELINE FLOW:
+For each product row in the CSV:
+1. Send to Agent 1, get generated copy
+2. Send generated copy to Agent 2, get violations list
+3. If violations found, send to Agent 3, get corrected copy
+4. Send corrected copy back to Agent 2 for second check
+5. Repeat step 3-4 maximum 2 times then accept
+6. Send final clean copy to Agent 4, get Hindi version
+7. Store all of this: original copy, violations, 
+   corrections, final copy, hindi copy, timestamp
+
+THE COMPLIANCE CERTIFICATE:
+After pipeline completes for a product, generate a PDF using 
+pdfkit with this content:
+- Header: CompliAI Compliance Certificate
+- Product name and category
+- Date and time processed
+- Section: Original Generated Copy
+- Section: Violations Found (each flagged phrase, rule 
+  violated, reason) — if none say NONE FOUND
+- Section: Corrected Copy
+- Section: Hindi Localisation
+- Footer: COMPLIANCE STATUS: PASSED with timestamp
+- Footer: Processed by CompliAI Compliance Engine v1.0
+
+THE FRONTEND UI:
+Page 1 - Upload Page:
+- CompliAI logo text in indigo
+- Headline: "ASCI-Compliant Catalog Copy. Automatically."
+- CSV file upload button
+- Run Pipeline button
+- Show a sample CSV download link
+
+Page 2 - Live Pipeline View (shown while processing):
+- Left panel: Shows each agent output appearing in real 
+  time as the pipeline runs per product
+- Right panel: Shows violations being flagged in red with 
+  the rule cited next to each flagged phrase
+- Progress bar showing which agent is currently running
+- When complete, show Download Certificate button per product
+
+Page 3 - Results View:
+- Tab per product showing final approved copy
+- Hindi localisation tab per product
+- Before vs After compliance diff view 
+  (original phrase struck through in red, 
+  corrected phrase in green)
+- Download Certificate button
+
+STREAMING:
+Use server-sent events or websockets so the frontend 
+updates in real time as each agent completes — 
+do not wait for the full pipeline to finish before 
+showing results.
+
+MAKE SURE:
+- The app runs with npm install and npm start
+- Frontend runs on port 3000
+- Backend runs on port 5000
+- Include a .env.example file showing GEMINI_API_KEY=your_key_here
+- Include a sample.csv file with the three example products
+- Handle API errors gracefully with a visible error message
+- The PDF download must work in browser
+
+Build the complete working application now. 
+Start with the backend agents and API, 
+then the frontend, then connect them.
