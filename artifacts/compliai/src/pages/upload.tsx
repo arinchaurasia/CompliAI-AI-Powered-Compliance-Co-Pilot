@@ -10,7 +10,6 @@ import {
   PenTool,
   Search,
   Wrench,
-  Languages,
   FileText,
 } from "lucide-react";
 
@@ -32,12 +31,6 @@ const AGENTS = [
     label: "3. The Corrector",
     desc: "Automatically rewrites any risky claims while keeping the marketing punch.",
     iconBg: "bg-amber-50 text-amber-600 border-amber-100",
-  },
-  {
-    icon: Languages,
-    label: "4. Hindi Localiser",
-    desc: "Translates your compliant copy into natural-sounding Hindi for wider reach.",
-    iconBg: "bg-green-50 text-green-600 border-green-100",
   },
 ];
 
@@ -251,10 +244,10 @@ export default function UploadPage() {
         <div className="text-center mb-8">
           <h2 className="text-2xl font-bold text-[#1C1917] mb-2">What's in the pipeline?</h2>
           <p className="text-[#1C1917]/60 font-medium">
-            Our 4 specialised AI agents work together to prepare your products.
+            Our 3 specialised AI agents work together to prepare your products.
           </p>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           {AGENTS.map(({ icon: Icon, label, desc, iconBg }) => (
             <div
               key={label}
